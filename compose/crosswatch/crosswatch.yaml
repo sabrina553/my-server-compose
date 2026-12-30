@@ -13,6 +13,8 @@ services:
     - ALL
     cap_add:   # entrypoint chowns /config, then drops to its user
     - CHOWN
+    - DAC_READ_SEARCH
+    - FOWNER
     - SETGID
     - SETUID
     tmpfs:
