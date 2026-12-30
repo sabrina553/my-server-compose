@@ -92,6 +92,12 @@ services:
         max-size: "1m"
         max-file: "3"
 
+    environment:
+      # v4 defaults to model revision v2, which must be downloaded; this network
+      # has no internet, so keep the existing models. Revisit when ML can fetch
+      # them. https://immich.app/blog/v4-migration
+      MACHINE_LEARNING_MODEL_REVISION: main
+
     networks:
     - immich_backend
 
